@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vidushi Srivastava — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:     #0D1B2A;
+    --navy-mid: #162336;
+    --teal:     #2D6A7F;
+    --rose:     #C9956A;
+    --ivory:    #F7F3EE;
+    --mist:     #E8DDD4;
+    --text:     #1A1A2E;
+    --subtle:   #7A7A8C;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--ivory);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px 80px;
+    overflow: hidden;
+  }
+
+  /* Runway lines */
+  .runway {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--rose));
+    opacity: 0.35;
+  }
+  .runway::before, .runway::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: inherit;
+    opacity: 0.5;
+  }
+  .runway::before { left: -30px; }
+  .runway::after  { left:  30px; }
+
+  /* Subtle horizon glow */
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 30%;
+    background: radial-gradient(ellipse at 50% 100%, rgba(45,106,127,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Star-field dots */
+  .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 10%, rgba(255,255,255,0.1) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.12) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.08) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 60%, rgba(255,255,255,0.06) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 55%, rgba(255,255,255,0.09) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 45%, rgba(255,255,255,0.07) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* Paper plane SVG — glide animation */
+  .plane-wrap {
+    position: absolute;
+    top: 22%;
+    animation: glide 9s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes glide {
+    from { left: 8%;  transform: translateY(0)   rotate(-4deg); }
+    to   { left: 82%; transform: translateY(-18px) rotate(4deg); }
+  }
+
+  .plane-wrap svg {
+    width: 38px; height: 38px;
+    fill: none;
+    stroke: var(--rose);
+    stroke-width: 1.4;
+    opacity: 0.7;
+    filter: drop-shadow(0 0 6px rgba(201,149,106,0.4));
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 18px;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 9vw, 96px);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    color: var(--ivory);
+  }
+  .hero-name span { color: var(--rose); font-style: italic; }
+
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: var(--mist);
+    margin-top: 16px;
+    opacity: 0.8;
+  }
+
+  .contact-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    justify-content: center;
+    margin-top: 36px;
+  }
+  .contact-strip a {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--mist);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201,149,106,0.3);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-strip a:hover { color: var(--rose); border-color: var(--rose); }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.4;
+    animation: bobble 2.2s ease-in-out infinite;
+  }
+  @keyframes bobble {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(6px); }
+  }
+  .scroll-cue span { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .scroll-cue svg { width: 16px; height: 16px; stroke: var(--ivory); stroke-width: 2; fill: none; }
+
+  /* ── MAIN LAYOUT ──────────────────────────────────── */
+  main {
+    background: var(--ivory);
+    color: var(--text);
+  }
+
+  .grid {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0;
+  }
+
+  /* ── SIDEBAR ──────────────────────────────────────── */
+  .sidebar {
+    background: #162336;
+    color: var(--ivory);
+    padding: 56px 32px 56px 36px;
+    position: relative;
+  }
+  .sidebar::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--rose) 30%, var(--rose) 70%, transparent);
+    opacity: 0.25;
+  }
+
+  .sidebar-section { margin-bottom: 40px; }
+
+  .s-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .s-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,149,106,0.25);
+  }
+
+  .sidebar p, .sidebar li {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--mist);
+    opacity: 0.88;
+  }
+  .sidebar ul { list-style: none; }
+  .sidebar ul li { padding: 3px 0; }
+  .sidebar ul li::before {
+    content: '—';
+    color: var(--rose);
+    margin-right: 8px;
+    opacity: 0.6;
+  }
+
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding: 5px 0;
+    color: var(--mist);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .lang-level {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--rose);
+    opacity: 0.75;
+  }
+
+  .skill-bar-wrap { margin-bottom: 10px; }
+  .skill-name { font-size: 12px; color: var(--mist); margin-bottom: 4px; }
+  .skill-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--rose));
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* ── CONTENT ──────────────────────────────────────── */
+  .content {
+    padding: 56px 52px 56px 48px;
+  }
+
+  .section { margin-bottom: 52px; }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+    position: relative;
+    display: inline-block;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--rose);
+    margin-top: 6px;
+    border-radius: 2px;
+  }
+
+  /* Objective */
+  .objective-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #3a3a52;
+    line-height: 1.75;
+    border-left: 2px solid var(--rose);
+    padding-left: 20px;
+    margin-top: 20px;
+  }
+
+  /* Education */
+  .edu-item { margin-top: 22px; display: flex; gap: 20px; }
+  .edu-year {
+    flex-shrink: 0;
+    width: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--rose);
+    letter-spacing: 0.05em;
+    padding-top: 3px;
+    text-align: right;
+  }
+  .edu-body {}
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .edu-inst {
+    font-size: 12.5px;
+    color: var(--subtle);
+    margin-top: 2px;
+    letter-spacing: 0.03em;
+  }
+  .edu-grade {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--teal);
+    font-weight: 500;
+    border: 1px solid rgba(45,106,127,0.3);
+    padding: 1px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Strengths */
+  .strengths-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .strength-card {
+    background: #f0ebe4;
+    border-radius: 6px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--rose);
+  }
+  .strength-card p {
+    font-size: 13px;
+    color: #3a3a52;
+    line-height: 1.5;
+  }
+
+  /* Cert */
+  .cert-item {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #f0ebe4, #e8ddd4);
+    border-radius: 8px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .cert-icon {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cert-icon svg { width: 18px; height: 18px; stroke: var(--rose); stroke-width: 1.5; fill: none; }
+  .cert-title { font-size: 14px; font-weight: 500; color: var(--navy); line-height: 1.4; }
+  .cert-sub   { font-size: 12px; color: var(--subtle); margin-top: 2px; }
+
+  /* NCC */
+  .ncc-block {
+    margin-top: 20px;
+    border: 1px solid rgba(13,27,42,0.12);
+    border-radius: 8px;
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ncc-block::before {
+    content: 'NCC';
+    position: absolute;
+    right: -8px; top: -12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 600;
+    color: rgba(13,27,42,0.05);
+    pointer-events: none;
+  }
+  .ncc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .ncc-desc { font-size: 13px; color: #4a4a62; margin-top: 6px; line-height: 1.6; }
+
+  /* Hobbies */
+  .hobbies-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .hobby-pill {
+    font-size: 12px;
+    color: var(--navy);
+    background: var(--mist);
+    border-radius: 20px;
+    padding: 5px 16px;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(201,149,106,0.3);
+  }
+
+  /* Declaration */
+  .declaration {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--subtle);
+    border-top: 1px solid var(--mist);
+    padding-top: 24px;
+    margin-top: 12px;
+  }
+  .signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-top: 10px;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,149,106,0.3), transparent);
+    margin: 0 0 52px;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  footer {
+    background: var(--navy);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(247,243,238,0.3);
+    text-transform: uppercase;
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────────── */
+  @media (max-width: 768px) {
+    .grid { grid-template-columns: 1fr; }
+    .sidebar { padding: 40px 28px; }
+    .sidebar::after { display: none; }
+    .content { padding: 40px 28px; }
+    .strengths-grid { grid-template-columns: 1fr; }
+    .plane-wrap { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plane-wrap, .scroll-cue { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="stars"></div>
+  <div class="runway"></div>
+
+  <div class="plane-wrap" aria-hidden="true">
+    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 24 L42 8 L30 24 L42 40 Z" />
+      <path d="M30 24 L14 28 L18 34" />
+      <path d="M20 22 L12 18" />
+    </svg>
+  </div>
+
+  <p class="eyebrow">Aviation &amp; Airport Management</p>
+  <h1 class="hero-name">Vidushi<br /><span>Srivastava</span></h1>
+  <p class="tagline">Future Airport Manager · NCC Cadet · Creative Communicator</p>
+
+  <div class="contact-strip">
+    <a href="tel:+919208441455">+91 92084 41455</a>
+    <a href="mailto:iamvidu07@gmail.com">iamvidu07@gmail.com</a>
+    <a href="https://linkedin.com/in/vidushi-srivastava-5041a4413" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="#">Prayagraj, Uttar Pradesh</a>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Explore</span>
+    <svg viewBox="0 0 16 16"><polyline points="4,6 8,10 12,6" /></svg>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="grid">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-section">
+        <div class="s-label">Key Strengths</div>
+        <ul>
+          <li>Customer service &amp; professional manner</li>
+          <li>Clear communication in Hindi &amp; English</li>
+          <li>NCC-trained discipline &amp; punctuality</li>
+          <li>Team coordination &amp; structured procedures</li>
+          <li>MS Office &amp; fast accurate typing</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="s-label">Technical Skills</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-name">MS Office Suite</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-name">Canva Design</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-name">AI Tools (CollegeDekho IXP)</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:55%"></div></div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="s-label">Languages</div>
+        <div class="lang-item">
+          <span>Hindi</span>
+          <span class="lang-level">Fluent</span>
+        </div>
+        <div class="lang-item">
+          <span>English / Hinglish</span>
+          <span class="lang-level">Conversational</span>
+        </div>
+        <div class="lang-item" style="border-bottom:none">
+          <span>Korean</span>
+          <span class="lang-level">Basic</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="s-label">Interests</div>
+        <ul>
+          <li>Music &amp; Singing</li>
+          <li>Dancing</li>
+          <li>Visual Content Creation</li>
+          <li>Aviation &amp; Airport Operations</li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <section class="content">
+
+      <!-- Objective -->
+      <div class="section">
+        <h2 class="section-title">Career Objective</h2>
+        <p class="objective-text">
+          A presentable, disciplined and customer-focused fresher pursuing a B.Sc. in Airlines and Airport Management, seeking a part-time role in front office or ground staff operations. NCC-trained, with strong communication and a genuine passion for aviation — with the long-term goal of growing into an Airport Manager.
+        </p>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Education -->
+      <div class="section">
+        <h2 class="section-title">Education</h2>
+
+        <div class="edu-item">
+          <div class="edu-year">2026</div>
+          <div class="edu-body">
+            <div class="edu-degree">B.Sc. — Airlines &amp; Airport Management</div>
+            <div class="edu-inst">Chandigarh University</div>
+            <span class="edu-grade">Joining 2026</span>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2026</div>
+          <div class="edu-body">
+            <div class="edu-degree">Class XII — CBSE</div>
+            <div class="edu-inst">SMPPS, Prayagraj</div>
+            <span class="edu-grade">49.6%</span>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2024</div>
+          <div class="edu-body">
+            <div class="edu-degree">Class X — CBSE</div>
+            <div class="edu-inst">SMPPS, Prayagraj</div>
+            <span class="edu-grade">48%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Strengths -->
+      <div class="section">
+        <h2 class="section-title">What I Bring</h2>
+        <div class="strengths-grid">
+          <div class="strength-card"><p>Customer-first approach with a polite, professional demeanour suited to guest-facing roles.</p></div>
+          <div class="strength-card"><p>NCC-forged discipline: punctual, well-groomed, and confident in structured environments.</p></div>
+          <div class="strength-card"><p>Bilingual communicator in Hindi &amp; English, with basic Korean adding cross-cultural range.</p></div>
+          <div class="strength-card"><p>Team player who follows procedures carefully — essential in safety-critical airport settings.</p></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Certification -->
+      <div class="section">
+        <h2 class="section-title">Certification</h2>
+        <div class="cert-item">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+          </div>
+          <div>
+            <div class="cert-title">Artificial Intelligence — CollegeDekho IXP</div>
+            <div class="cert-sub">Foundations of AI, emerging tech tools, and digital literacy for the modern workplace.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Extra-curricular -->
+      <div class="section">
+        <h2 class="section-title">Extra-Curricular</h2>
+        <div class="ncc-block">
+          <div class="ncc-title">National Cadet Corps (NCC) — Trained Cadet</div>
+          <p class="ncc-desc">Developed military-grade discipline, team coordination and public conduct through NCC training. These qualities — punctuality, composure under pressure, and respect for procedure — map directly to front-office and ground staff roles in aviation.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Hobbies -->
+      <div class="section">
+        <h2 class="section-title">Beyond the Resume</h2>
+        <div class="hobbies-row">
+          <span class="hobby-pill">🎵 Music</span>
+          <span class="hobby-pill">🎤 Singing</span>
+          <span class="hobby-pill">💃 Dancing</span>
+          <span class="hobby-pill">🎨 Canva Design</span>
+          <span class="hobby-pill">✈️ Aviation</span>
+          <span class="hobby-pill">🇰🇷 Korean Culture</span>
+        </div>
+      </div>
+
+      <!-- Declaration -->
+      <div class="section">
+        <p class="declaration">I hereby declare that the information furnished above is true to the best of my knowledge.</p>
+        <div class="signature">Vidushi Srivastava</div>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<footer>
+  Vidushi Srivastava &nbsp;·&nbsp; Aviation Professional &nbsp;·&nbsp; Prayagraj, UP
+</footer>
+
+</body>
+</html>
